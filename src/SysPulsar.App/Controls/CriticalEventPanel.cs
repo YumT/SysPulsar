@@ -98,7 +98,11 @@ public sealed class CriticalEventPanel : Grid
             return;
         foreach (var (level, name, _) in Levels)
             if (counts.TryGetValue(level, out int n) && _countLabels.TryGetValue(level, out var label))
+            {
                 label.Text = $"{name} {n}";
+                // 重大・エラー・警告は 0 件なら項目ごと非表示(情報は常に表示)
+                label.Visibility = level <= 3 && n == 0 ? Visibility.Collapsed : Visibility.Visible;
+            }
     }
 
     /// <summary>全レベルの 24 時間以内の件数を返す。失敗時は例外を投げる
